@@ -70,7 +70,7 @@ Closest cited works, unchanged: Kline (2019), Kolpakov's cubic decoder, Hexagon 
 - Hexagon search and `/api/query` (disallowed); Hexagon months before December were not listed again.
 - Google Scholar, MathSciNet, IEEE Xplore, GitLab, Codeberg, OSF and Figshare.
 - The classical literature on decoding first-order Reed–Muller or Hadamard codes, which decodes a known code.
-- Full texts of 2604.11729, 0909.4277, 2008.02269 and 2212.06996; the comparisons rest on their abstracts.
+- Full texts of 2604.11729, 2008.02269 and 2212.06996, and of 0909.4277 beyond the definition of the norm in its introduction (arXiv HTML of v1); the comparisons rest on the abstracts and that definition.
 
 Zenodo's robots.txt disallows `/api` for crawlers; the six targeted queries above used its documented client API, one query per search, spaced 11 seconds apart.
 

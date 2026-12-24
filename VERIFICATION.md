@@ -12,13 +12,13 @@ make check    # runs the finite calculations; see verification/README.md
 
 `make paper` writes no timestamp into the PDF. On 24 December 2026 two consecutive builds of the candidate with pdfTeX from TeX Live 2021 produced byte-identical files ([record](audit/build-reproducibility.md)). A different TeX distribution may produce different bytes.
 
-The [verification guide](verification/README.md) lists each calculation, the part of the paper it supports and its expected output. The driver compares the grid and channel logs byte for byte. The logs were generated when the calculations were integrated in commit `f885d30`, and the scripts and logs have not changed since. A replay on the candidate commit is pending: the [check workflow](.github/workflows/check.yml) runs `make verify` and `make check` in GitHub Actions on manual dispatch, and this record will name the run before the tag.
+The [verification guide](verification/README.md) lists each calculation, the part of the paper it supports and its expected output. The driver compares the grid and channel logs byte for byte. The logs were generated when the calculations were integrated, in commit `f885d30` of the earlier private history, which this repository does not contain; the scripts and logs have not changed since. A replay on the candidate commit is pending: the [check workflow](.github/workflows/check.yml) runs `make verify` and `make check` in GitHub Actions on manual dispatch, and this record will name the run before the tag.
 
 ## Pinned output
 
 | File | SHA-256 |
 |---|---|
-| paper/main.pdf | f843ec12ce7c471ff4b3c58ac2938df9322c5b6e73d0ead096a12a01ea51eeab |
+| paper/main.pdf | 5d6b5e27038bc1fa424cb7dfeed26221b17777cd863d9a9a0c9fdb16371e0666 |
 
 ## Lean
 

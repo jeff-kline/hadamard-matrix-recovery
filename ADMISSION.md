@@ -7,7 +7,7 @@ Current verdict: NOT YET ADMITTED
 | Gate | Result | Evidence |
 | --- | --- | --- |
 | P1 · Prior work and attribution | PARTIAL (searches not performed are listed below) | See below. |
-| A1 · Claims and verification | PENDING (claims check of the approved edits and final rerun at freeze) | See below. |
+| A1 · Claims and verification | PENDING (final rerun at freeze) | See below. |
 | R1 · Reproduction and archive | PENDING (check run, tag, archive, DOI) | `make paper` builds the PDF reproducibly with the same TeX installation ([record](audit/build-reproducibility.md)); `make check` replays the finite calculations; `MANIFEST.sha256` lists the tracked files. [Verification](VERIFICATION.md) |
 
 **P1.** A logged rescan on 24 December 2026 ([log](audit/P1-SEARCH-LOG.md), [report](audit/reports/priority.md)) covered the five principal claims: erasure recovery at a constant fraction, the flip decoder at an unknown constant rate, optimality within the two fixed classes, the adaptive bounds of Part G and the square expansion of Part S. It searched:
@@ -33,7 +33,7 @@ Not performed:
 - the Semantic Scholar citers of two anchors (rate-limited; OpenAlex was used);
 - Hexagon search and its query API (disallowed);
 - the classical literature on decoding first-order Reed–Muller or Hadamard codes, which decodes a known code;
-- full texts of 2604.11729, 2008.02269 and 2212.06996, and of 0909.4277 beyond the definition of the norm in its introduction; the comparisons rest on the abstracts;
+- for the prior-work comparison, full texts of 2604.11729, 2008.02269 and 2212.06996, and of 0909.4277 beyond the definition of the norm in its introduction; those comparisons rest on the abstracts and that definition (the citation audit separately checked the paper's citation of 2604.11729 against its v1);
 - Google Scholar, MathSciNet, IEEE Xplore, GitLab, Codeberg, OSF and Figshare.
 
 The Zenodo record API was queried, although robots.txt disallows `/api` for crawlers; it is Zenodo's documented client API.
@@ -44,7 +44,8 @@ The Zenodo record API was queried, although robots.txt disallows `/api` for craw
 - **Citation audit** of the 32 references cited before the prior-work rescan, against the sources ([report](audit/reports/citations.md)). It led to corrected descriptions of principal component pursuit and of the projection method of Aragón Artacho, Borwein and Tam. Kline (2019) and the concentration reference were not checkable from open text. The four references added after the rescan were checked in a separate claims check ([report](audit/reports/claims-check-1.md)): Kolpakov's note in full, the other three against their abstracts.
 - **Claims check** of the approved abstract edits, the new references and the release records ([report](audit/reports/claims-check-1.md)). It found four records that overstated what a review covered, now corrected, and two abstract sentences, revised with the author's approval.
 - **Second claims check** of the revised sentences, the Part V errata and the revised records ([report](audit/reports/claims-check-2.md)). It found one abstract sentence broader than Theorem 6, revised with the author's approval, and nine record issues (two unsupported statements and seven wording or count corrections), all corrected or disposed in the review record.
-- **Third claims check** of the revised sentence, the README and the records ([report](audit/reports/claims-check-3.md)). It found no false claim; it confirmed that both algorithms' polynomial steps lie in the class of Theorem 6, and its record corrections and a one-sentence clarification in Part S were applied.
+- **Third claims check** of the revised sentence, the README introduction and its sentence on Theorem 6, Part G erratum 8 and the records revised after the second check ([report](audit/reports/claims-check-3.md)). It found the revised sentence accurate, confirmed that both algorithms' polynomial steps lie in the class of Theorem 6, and found no error in the paper. It found three record errors (a misattributed erratum, a miscount of the second check's findings, and records that disagreed about the Mingo–Speicher reading) and made two optional record suggestions. All five were applied, together with a one-sentence clarification in Part S. Its optional README suggestion was not applied.
+- **Fourth claims check** of the text added after the third check and of the whole record for statements that had become false ([report](audit/reports/claims-check-4.md)). It found no error in the paper and no false claim in the abstract. Its seven record and wording corrections, including a sharper form of the Part S clarification, and its three optional suggestions were applied.
 - **Earlier examination.** The original erasure theorems had a two-stage examination, archived in [examination.zip](audit/examination.zip).
 - **Fonts.** Every font in the PDF is Type 1.
 
@@ -54,6 +55,6 @@ The Zenodo record API was queried, although robots.txt disallows `/api` for craw
 
 **Scope.** Theorems 1–7, Proposition 1 and Corollaries 1–3, with the supporting parts T, C, R, B, F, D, L, A, N, S, V and G. The optimal polynomial-time rates are open (Scope and open problems).
 
-**Repository.** The repository is jeff-kline/hadamard-matrix-recovery on GitHub and is private. Before publication it was recreated with a fresh history whose first commit is this release candidate; the earlier private development history was not carried over. A Lean formalization of Proposition 1 is being developed on its `lean` branch and is not part of version 1.0.0. The archive route is Zenodo's GitHub integration. The author controls visibility, push, tag, release, DOI and the site entry.
+**Repository.** The repository is jeff-kline/hadamard-matrix-recovery on GitHub and is private. Before publication it was recreated with a fresh history that begins with this release candidate; the earlier private development history was not carried over. A Lean formalization of Proposition 1 is being developed on its `lean` branch and is not part of version 1.0.0. The archive route is Zenodo's GitHub integration. The author controls visibility, push, tag, release, DOI and the site entry.
 
 This record follows the [research program standard](https://jeff-kline.github.io/posts/research-program/index.html). Admission is a release decision. It is not peer review and not a certificate of correctness.
