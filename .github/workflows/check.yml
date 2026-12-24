@@ -1,0 +1,24 @@
+# Finite calculations: runs verification/check.sh (make check) in a fresh virtual environment.
+# Manual dispatch only.
+name: check
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Create the environment
+        run: |
+          python3 --version
+          python3 -m venv .venv
+          .venv/bin/python -B -c 'import sys; assert sys.prefix != sys.base_prefix and __debug__'
+      - name: Verify the manifest
+        run: make verify
+      - name: Run the finite calculations
+        run: make check

@@ -1,0 +1,2 @@
+# Python >= 3.10. Tested with CPython 3.10.3.
+# Standard library only. No third-party packages.

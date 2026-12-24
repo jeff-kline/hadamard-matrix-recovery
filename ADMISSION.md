@@ -1,0 +1,59 @@
+# Release record
+
+Current verdict: NOT YET ADMITTED
+
+24 December 2026. This is the release candidate for version 1.0.0 of *Polynomial-time recovery of Hadamard matrices from random erasures and sign flips*. On 24 December 2026 the author approved the abstract, which is also the README introduction, with three edits the author chose; after the first claims check the author approved revised wording for two of its sentences, and after the second a further revision of one of them, the same day ([approved text](audit/approved-prose-2026-12-24.md)).
+
+| Gate | Result | Evidence |
+| --- | --- | --- |
+| P1 · Prior work and attribution | PARTIAL (searches not performed are listed below) | See below. |
+| A1 · Claims and verification | PENDING (claims check of the approved edits and final rerun at freeze) | See below. |
+| R1 · Reproduction and archive | PENDING (check run, tag, archive, DOI) | `make paper` builds the PDF reproducibly with the same TeX installation ([record](audit/build-reproducibility.md)); `make check` replays the finite calculations; `MANIFEST.sha256` lists the tracked files. [Verification](VERIFICATION.md) |
+
+**P1.** A logged rescan on 24 December 2026 ([log](audit/P1-SEARCH-LOG.md), [report](audit/reports/priority.md)) covered the five principal claims: erasure recovery at a constant fraction, the flip decoder at an unknown constant rate, optimality within the two fixed classes, the adaptive bounds of Part G and the square expansion of Part S. It searched:
+- GitHub repositories and code, and the issue trackers of two collections of solved problems;
+- Zenodo;
+- the December 2026 arXiv listings in math.CO, cs.IT, math.PR, cs.DS and stat.ML;
+- the Hexagon listings for December 2026 and its feed, and aiXiv;
+- the works citing Gorini, Jones, Kunisky and Pesenti, Jones and Pesenti, and He et al., screened by title;
+- 13 general web searches;
+- local copies of repositories downloaded for earlier reviews.
+
+It found no earlier result for any of the five claims. The paper credits:
+- Kline (2019) for recovery from $O(n^2/\log n)$ random erasures by inversion;
+- Kolpakov for the cubic score that corrects independent flips at rate $c/\log n$, and for a deterministic decoder of fewer than $n/2$ arbitrary sign errors; both are proof notes in his public repository, the second found during the rescan by a keyword search of a local copy of the repository;
+- the authors of Hexagon 2612.04791 for unique decoding and listing with at most a linear number of arbitrary erasures;
+- He et al. for the Gaussian state-evolution conjecture, and Troiani et al. for the spectral error formula;
+- Schramm and Wein, and Montanari and Wein, for low-degree lower bounds in planted models with random signals, which hold for every polynomial of a given degree with coefficients fixed in advance; Theorem 7 has a fixed target and only the paper's two products, but allows data-dependent coefficients;
+- Mingo and Speicher for graph-sum bounds for general matrices.
+
+Not performed:
+- the arXiv search page and export API, which robots.txt disallows;
+- the arXiv listings in cs.LG, math.ST, math.OC, eess.SP and cs.CC, and listings before December;
+- the Semantic Scholar citers of two anchors (rate-limited; OpenAlex was used);
+- Hexagon search and its query API (disallowed);
+- the classical literature on decoding first-order Reed–Muller or Hadamard codes, which decodes a known code;
+- full texts of 2604.11729, 2008.02269 and 2212.06996, and of 0909.4277 beyond the definition of the norm in its introduction; the comparisons rest on the abstracts;
+- Google Scholar, MathSciNet, IEEE Xplore, GitLab, Codeberg, OSF and Figshare.
+
+The Zenodo record API was queried, although robots.txt disallows `/api` for crawlers; it is Zenodo's documented client API.
+
+**A1.**
+- **Process-separated reviews of the integrated paper** ([review record](audit/REVIEW.md)). Part S had a failure search from the statement alone, then a proof audit; both passed. Separate proof audits of the limit formulas (Parts B, F and N), of Part V with its link to the formal law, and of Part G all passed. An end-to-end assembly audit checked every invocation behind Theorems 1, 2, 3, 5 and 7 and the constants passed between parts; it took the numerical certificates and the internal constants of Lemma 3 from the scripts and component audits. It found one stated range that was narrower than its use, now repaired.
+- **Repairs and recheck.** Corollary 3 (the tensor power trick) now supplies the constant one that Part G uses. A cold check of the corollary and of the repairs to Parts S, F and G passed ([report](audit/reports/corollary-3.md)); the four wording errata in Part V were rechecked in the second claims check ([report](audit/reports/claims-check-2.md)). The dispositions are listed in the review record.
+- **Citation audit** of the 32 references cited before the prior-work rescan, against the sources ([report](audit/reports/citations.md)). It led to corrected descriptions of principal component pursuit and of the projection method of Aragón Artacho, Borwein and Tam. Kline (2019) and the concentration reference were not checkable from open text. The four references added after the rescan were checked in a separate claims check ([report](audit/reports/claims-check-1.md)): Kolpakov's note in full, the other three against their abstracts.
+- **Claims check** of the approved abstract edits, the new references and the release records ([report](audit/reports/claims-check-1.md)). It found four records that overstated what a review covered, now corrected, and two abstract sentences, revised with the author's approval.
+- **Second claims check** of the revised sentences, the Part V errata and the revised records ([report](audit/reports/claims-check-2.md)). It found one abstract sentence broader than Theorem 6, revised with the author's approval, and nine record issues (two unsupported statements and seven wording or count corrections), all corrected or disposed in the review record.
+- **Third claims check** of the revised sentence, the README and the records ([report](audit/reports/claims-check-3.md)). It found no false claim; it confirmed that both algorithms' polynomial steps lie in the class of Theorem 6, and its record corrections and a one-sentence clarification in Part S were applied.
+- **Earlier examination.** The original erasure theorems had a two-stage examination, archived in [examination.zip](audit/examination.zip).
+- **Fonts.** Every font in the PDF is Type 1.
+
+**Obstacle and reach.**
+- **Obstacle: CITED.** Iterating spectral and entrywise steps on the same observations needs a Gaussian law for the reused scores that holds for every fixed Hadamard matrix. Gorini, Jones, Kunisky and Pesenti (arXiv:2604.11729) describe particular transforms, including variants of the Walsh–Hadamard matrices, as "the first non-trivial deterministic matrices" for which they compute the traffic distribution. He et al. (arXiv:2611.29179, Conjecture 1) state Gaussian state evolution for alternating denoising as a conjecture for rotationally invariant random signals.
+- **Reach: CHECKED.** Corollary 2 analyzes Kolpakov's cubic score at every fixed flip rate, uniformly over the target, and gives its limiting error fraction. Proposition 1 with Corollary 3 is a statement about every real Hadamard matrix, which Part G uses outside the recovery theorems.
+
+**Scope.** Theorems 1–7, Proposition 1 and Corollaries 1–3, with the supporting parts T, C, R, B, F, D, L, A, N, S, V and G. The optimal polynomial-time rates are open (Scope and open problems).
+
+**Repository.** The repository is jeff-kline/hadamard-matrix-recovery on GitHub and is private. Before publication it was recreated with a fresh history whose first commit is this release candidate; the earlier private development history was not carried over. A Lean formalization of Proposition 1 is being developed on its `lean` branch and is not part of version 1.0.0. The archive route is Zenodo's GitHub integration. The author controls visibility, push, tag, release, DOI and the site entry.
+
+This record follows the [research program standard](https://jeff-kline.github.io/posts/research-program/index.html). Admission is a release decision. It is not peer review and not a certificate of correctness.

@@ -1,0 +1,25 @@
+# Verification
+
+The theorems are proved on paper. Finite calculations certify the numerical bounds that the proofs use; they cannot establish the asymptotic results or the complexity claim. Process-separated AI reviews of the proofs are indexed in the [review record](audit/REVIEW.md).
+
+## Build and checks
+
+```sh
+make verify   # checks every tracked file against MANIFEST.sha256
+make paper    # builds paper/main.pdf with pdfLaTeX, three passes
+make check    # runs the finite calculations; see verification/README.md
+```
+
+`make paper` writes no timestamp into the PDF. On 24 December 2026 two consecutive builds of the candidate with pdfTeX from TeX Live 2021 produced byte-identical files ([record](audit/build-reproducibility.md)). A different TeX distribution may produce different bytes.
+
+The [verification guide](verification/README.md) lists each calculation, the part of the paper it supports and its expected output. The driver compares the grid and channel logs byte for byte. The logs were generated when the calculations were integrated in commit `f885d30`, and the scripts and logs have not changed since. A replay on the candidate commit is pending: the [check workflow](.github/workflows/check.yml) runs `make verify` and `make check` in GitHub Actions on manual dispatch, and this record will name the run before the tag.
+
+## Pinned output
+
+| File | SHA-256 |
+|---|---|
+| paper/main.pdf | f843ec12ce7c471ff4b3c58ac2938df9322c5b6e73d0ead096a12a01ea51eeab |
+
+## Lean
+
+A Lean formalization of Proposition 1 (Part S) is in progress on the `lean` branch of the repository. It is not part of version 1.0.0, and no claim of this version depends on it.
