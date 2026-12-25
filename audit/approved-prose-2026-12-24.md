@@ -85,3 +85,15 @@ The abstract sentence, approved, added at the end of the abstract's second parag
 The *What is new* paragraph, approved: "**Formal verification.** Lean 4 checks Theorem 6, the bias bound for polynomial scores; Proposition 1, the bound for a single diagram of squares on which Theorem 6 rests; and Corollary 3, which takes that bound's constant to be one. It also checks several algebraic and numerical steps of other proofs. The table under *Formal verification* lists what is formalized for each result."
 
 The README introduction is still the abstract word for word, with the percentages written without TeX.
+
+## 25 December 2026: the rewritten introduction and opening sections
+
+After previewing the candidate PDF, the author asked: "paper reads like md files stitched together. remove the weird pagebreaks with akward whitespace. smooth out the introduction prose." The coordinator removed every forced page break, and a writing agent rewrote the introduction for readability. The author then asked: "apply the same editing pass on text up to and including "Guide to the proof"". The same agent rewrote the five sections from *Exact recovery for arbitrary Hadamard matrices* through *Guide to the proof*. The abstract and the statements of Theorems 1–3 were not changed, and a mechanical comparison found the displayed equations, the Parts table, the citations and the cross-references unchanged. Claims checks 7 and 8 compared the rewritten text with the audited text sentence by sentence ([report 7](reports/claims-check-7.md), [report 8](reports/claims-check-8.md)); their fixes were applied before the question below.
+
+> Do you approve the rewritten text on pages 1–7 of `paper/main.pdf`, from the introduction through the Guide to the proof?
+
+The author's answer, verbatim:
+
+> yes
+
+The approved text is the part of `paper/main.tex` from `\section*{Introduction}` to the line before `\paperpart{T}` (sha256 025c1151d0d0812ab7a5a2cbf50dc3edbf08ca53309315a329570d55ff7e6b9c).

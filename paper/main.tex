@@ -27,7 +27,7 @@
 \newcommand{\eps}{\varepsilon}
 \newcommand{\one}{\mathbf 1}
 \newtheorem{flipcor}{Corollary}
-\newcommand{\paperpart}[2]{\clearpage\renewcommand{\thesection}{#1}\section{#2}\label{part#1}}
+\newcommand{\paperpart}[2]{\renewcommand{\thesection}{#1}\section{#2}\label{part#1}}
 \renewcommand{\thesubsection}{\arabic{subsection}}
 \setcounter{tocdepth}{1}
 \setlength{\emergencystretch}{2.5em}
@@ -66,10 +66,9 @@ Both algorithms achieve exact recovery at every fixed corruption rate below the 
 
 \section*{Introduction}
 \addcontentsline{toc}{section}{Introduction}
-A real Hadamard matrix of order $n$ is an $n\times n$ matrix $H$ with entries $\pm1$ and $HH^\top=nI$. Suppose we receive a damaged copy of $H$. An \emph{erasure} deletes an entry and tells us which one. A \emph{flip} reverses a sign and leaves no mark. The damaged positions are random, $H$ is fixed before the damage, and the output must equal $H$ at every position. Throughout we report the fraction of entries corrupted. Thus $57.5\%$ erased leaves $42.5\%$ observed, and $14.257\%$ flipped means that $14.257\%$ of the received signs are wrong.
+A real Hadamard matrix of order $n$ is an $n\times n$ matrix $H$ with entries $\pm1$ and $HH^\top=nI$. Suppose we receive a damaged copy of $H$ and want to restore $H$ exactly with a randomized polynomial-time algorithm. We give algorithms for two kinds of damage. An \emph{erasure} deletes an entry and tells us which one; a \emph{flip} reverses a sign and leaves no mark. In both cases the damaged positions are random, $H$ is fixed before the damage, and the output must equal $H$ at every position. Throughout we report the fraction of entries corrupted, so $57.5\%$ erased leaves $42.5\%$ observed, and $14.257\%$ flipped means that $14.257\%$ of the received signs are wrong.
 
-\paragraph{Two recovery problems.}
-The erasure decoder knows where the observations are reliable. The flip decoder receives a full sign matrix and must decide which signs to trust. Both use the same two properties of $H$. Its rows are orthogonal and its entries are signs. No distribution on $H$, construction of $H$ or symmetry assumption enters either guarantee.
+The two kinds of damage pose different problems. The erasure decoder knows where its observations are reliable, whereas the flip decoder receives a full sign matrix and must decide which signs to trust. Both decoders nevertheless use the same two properties of $H$: its rows are orthogonal, and its entries are signs. No distribution on $H$, construction of $H$ or symmetry assumption enters either guarantee. The table lists the two results and the final correction step of each decoder.
 
 \begin{center}\small
 \begin{tabular}{@{}llll@{}}
@@ -81,27 +80,21 @@ $14.257\%$ flipped & hidden & convex optimization & Theorem~\ref{thm:main}\\
 \end{tabular}
 \end{center}
 
-\paragraph{What was known.}
-A random sample of $O(n^2/\log n)$ entries determines a fixed Hadamard matrix with high probability~\cite{unique}. The same work gives uniqueness of the nearest Hadamard matrix under independent flips of probability at most $1/2-\sqrt{2C/\log n}$ for an absolute constant $C$~\cite[Remark~1.8]{unique}. These counting arguments leave the running time open. Earlier polynomial-time guarantees handle $O(n^2/\log n)$ random erasures by inversion~\cite{geometric} and independent flips of probability at most $c/\log n$ by a cubic score~\cite{kol}. For fewer than $n/2$ arbitrary flips a deterministic test recovers the matrix~\cite{kolrad}.
+Earlier work treats two separate questions: when the damaged copy determines $H$, and whether $H$ can be found in polynomial time. On the first question, a random sample of $O(n^2/\log n)$ entries determines a fixed Hadamard matrix with high probability~\cite{unique}, and the same work gives uniqueness of the nearest Hadamard matrix under independent flips of probability at most $1/2-\sqrt{2C/\log n}$ for an absolute constant $C$~\cite[Remark~1.8]{unique}. These counting arguments leave the running time open. On the second question, the earlier polynomial-time guarantees cover a vanishing fraction of damaged entries: inversion handles $O(n^2/\log n)$ random erasures~\cite{geometric}, and a cubic score handles independent flips of probability at most $c/\log n$~\cite{kol}. When the damage is arbitrary rather than random, a deterministic test recovers the matrix from fewer than $n/2$ flips~\cite{kolrad}.
 
-\paragraph{Reusing the data.}
-Each iteration modifies the singular values, then estimates each sign from the resulting entry and the original observation. Both steps remove the component along the incoming error. Theorem~\ref{thm:joint} describes the joint empirical law of a basis of scores from the same random array. For the chosen spectral steps, multiplying by the true signs gives a limiting scalar channel $1+\sqrt{s}\,G$ with $G$ standard normal. This reduces the design of the next step to a one-dimensional calculation. The correlations between iterations matter throughout the proof.
+Our decoders handle a constant fraction of damaged entries by alternating spectral and entrywise steps, and the iterations reuse the same observations. Each iteration modifies the singular values of the current estimate, then estimates each sign from the resulting entry and the original observation. Both steps remove the component along the incoming error. Because the iterations read the same random array, the correlations between iterations matter throughout the proof. Theorem~\ref{thm:joint} describes the joint empirical law of a basis of scores from the same random array. For the chosen spectral steps, multiplying by the true signs gives a limiting scalar channel $1+\sqrt{s}\,G$ with $G$ standard normal, so the design of the next step reduces to a one-dimensional calculation.
 
-\paragraph{From an average to every entry.}
-For erasures we can reserve correct observations to repair a small global error. For flips, the same strategy runs into a difficulty. Even if the mean squared error is small, the score can be unreliable on whole rows. We instead maximize its inner product with a matrix whose entries have magnitude at most one and whose operator norm is at most $\sqrt n$. Every competing matrix defines a direction of total absolute mass one. Lemma~\ref{geom} bounds its Frobenius norm by $\sqrt{3/n}$. Consequently a bias of Frobenius norm $o(\sqrt n)$ has negligible effect on \emph{every} comparison.
+A small average error is not yet exact recovery, which requires every entry to be correct, and here the two problems differ. For erasures we can reserve correct observations to repair a small global error. For flips the same strategy runs into a difficulty: even if the mean squared error is small, the score can be unreliable on whole rows. We instead maximize the inner product of the score with a matrix whose entries have magnitude at most one and whose operator norm is at most $\sqrt n$. Every competing matrix defines, through its difference from $H$, a direction of total absolute mass one, and Lemma~\ref{geom} bounds the Frobenius norm of that direction by $\sqrt{3/n}$. Consequently a bias of Frobenius norm $o(\sqrt n)$ has negligible effect on \emph{every} comparison.
 
-Theorem~\ref{mom} gives a stronger $O(n^{1/4})$ bias bound. It expands the full polynomial program into products indexed by squares and estimates the sum of the squared biases over all positions. Individual positions can remain exceptional. For the fluctuations we estimate the quality of entire rows and columns and use a second score on the few unreliable lines. This gives a positive objective margin large enough for approximate convex optimization followed by rounding.
+Theorem~\ref{mom} gives a stronger bias bound, $O(n^{1/4})$. It expands the full polynomial program into products indexed by squares and estimates the sum of the squared biases over all positions. A bound on this sum still allows individual positions to remain exceptional. The fluctuations need separate treatment: we estimate the quality of entire rows and columns and use a second score on the few unreliable lines. Together these steps give a positive objective margin large enough for approximate convex optimization followed by rounding.
 
-\paragraph{Where the methods stop.}
-The thresholds come from optimizing average error over estimators of fixed size. We prove matching lower bounds within those classes, including estimators with memory. The same square expansion lets us study a separate class of erasure estimators in which the degree grows and the coefficients can be fitted to the observations. These bounds help explain the difficulty of recovering from a vanishing observation density. They leave room for other polynomial-time algorithms.
+The corruption rates $57.5\%$ and $14.257\%$ lie below thresholds that come from optimizing average error over estimators of fixed size, and we prove matching lower bounds within those classes, including estimators with memory. The same square expansion lets us study a separate class of erasure estimators in which the degree grows and the coefficients can be fitted to the observations. These bounds help explain the difficulty of recovering from a vanishing observation density, but they leave room for other polynomial-time algorithms.
 
-\clearpage
 \section*{Exact recovery for arbitrary Hadamard matrices}
 \addcontentsline{toc}{section}{Exact recovery for arbitrary Hadamard matrices}
-Let $\mathcal H_n$ be the set of real $n\times n$ sign matrices satisfying $HH^\top=nI$. We take limits through orders for which $\mathcal H_n$ is nonempty. Choose $H\in\mathcal H_n$ before generating the observations. The output must agree with $H$ at every labelled position. A uniform corruption fraction $f$ means a uniformly random set of $\lfloor f n^2\rfloor$ cells.
+The introduction described the two recovery problems informally; this section states the two recovery theorems precisely. Let $\mathcal H_n$ be the set of real $n\times n$ sign matrices satisfying $HH^\top=nI$. We take limits through orders for which $\mathcal H_n$ is nonempty. The target $H\in\mathcal H_n$ is chosen before the observations are generated, and the output must agree with $H$ at every labelled position. A uniform corruption fraction $f$ means a uniformly random set of $\lfloor f n^2\rfloor$ cells.
 
-\paragraph{Known locations of missing entries.}
-Delete $57.5\%$ of the entries uniformly at random. The remaining $42.5\%$ are correct.
+In the erasure problem the locations of the missing entries are known. We delete $57.5\%$ of the entries uniformly at random, and the remaining $42.5\%$ are correct.
 
 \begin{theorem}[Random erasures]\label{thm:recovery}
 There is a randomized algorithm of polynomial bit complexity such that
@@ -111,10 +104,9 @@ There is a randomized algorithm of polynomial bit complexity such that
 when the observations form a uniform sample without replacement of $\lfloor17n^2/40\rfloor$ cells, or when each cell is observed independently with probability $17/40$. More generally, such an algorithm exists for each fixed density $\beta>p_*$ up to one, where $p_*$ is defined in Part B, equation~(1).
 \end{theorem}
 
-Deleting $\lfloor23n^2/40\rfloor$ entries leaves $\lceil17n^2/40\rceil$. If necessary discard one uniformly chosen observation to obtain the sample in the theorem. Sampling its index with $O(\log n)$ random bits to total variation error $o(1)$ suffices. Part R gives a simpler proof at density $3/7$.
+The erasure model counts deletions and the theorem counts observations: deleting $\lfloor23n^2/40\rfloor$ entries leaves $\lceil17n^2/40\rceil$. If necessary we discard one uniformly chosen observation to obtain the sample in the theorem, and sampling its index with $O(\log n)$ random bits to total variation error $o(1)$ suffices. Part R gives a simpler proof at density $3/7$.
 
-\paragraph{Unknown locations of wrong signs.}
-We receive the entire array $Y=H\circ(\one-2M)$, where $\circ$ denotes entrywise multiplication, $\one$ is the all-ones matrix and $M$ is the hidden flip mask. Write $\ip AB=\operatorname{tr}(A^\top B)$ and use $\norm{\cdot}_1,\norm{\cdot}_{\max}$ for the sum and maximum of absolute entries.
+In the flip problem the locations of the wrong signs are hidden. We receive the entire array $Y=H\circ(\one-2M)$, where $\circ$ denotes entrywise multiplication, $\one$ is the all-ones matrix and $M$ is the hidden flip mask. We write $\ip AB=\operatorname{tr}(A^\top B)$ and use $\norm{\cdot}_1,\norm{\cdot}_{\max}$ for the sum and maximum of absolute entries.
 
 \begin{theorem}[Random sign flips]\label{thm:main}
 Let $r_{\rm B}=(1-\sqrt{q_{\rm B}})/2$, with $q_{\rm B}$ as in Theorem~\ref{thm:channels}. One randomized polynomial bit-time algorithm, given only $Y$, has
@@ -129,24 +121,21 @@ uniformly over the following two models for each fixed $0\le r_0<r_{\rm B}$.
 The same algorithm works for every such $r_0$ and takes only the corrupted signs as input.
 \end{theorem}
 
-The enclosure $.510\le q_{\rm B}\le .511$ gives
+To make the threshold concrete, the enclosure $.510\le q_{\rm B}\le .511$ gives
 \[
  .14257 < (1-\sqrt{.511})/2\le r_{\rm B}\le (1-\sqrt{.510})/2<.14293 .
 \]
 In particular the theorem covers $14.257\%$. A separate rational calculation in Part V, Section~\ref{ten}, gives a short initial sequence of estimates at $10\%$ without the numerical enclosure or the general existence argument for that sequence.
 
-\paragraph{Why optimization can recover the exact signs.}
-Define
+The final correction of the flip decoder is convex optimization, and a margin condition explains why optimization can recover the exact signs. Define
 \[
    \cK=\{A\in\R^{n\times n}:\norm{A}_{\max}\le 1,\ \norm A_{\op}\le\sqrt n\}.
 \]
-The algorithm generates a list of scores. With high probability one score $C$ satisfies $\ip C{H-A}\ge .01\norm{H-A}_1$ for every $A\in\cK$. A feasible maximizer to additive error $.0002$ then has total absolute error at most $.02$. Rounding every entry recovers $H$. A reserved validation report selects among the candidates. The time guarantee is asymptotic. The degree bounds and required orders in the proof are too large for practical use.
+The algorithm generates a list of scores, and with high probability one score $C$ satisfies $\ip C{H-A}\ge .01\norm{H-A}_1$ for every $A\in\cK$. A feasible maximizer to additive error $.0002$ then has total absolute error at most $.02$, so rounding every entry recovers $H$. A reserved validation report selects among the candidates. The time guarantee is asymptotic: the degree bounds and required orders in the proof are too large for practical use.
 
-\clearpage
 \section*{From estimation to exact recovery}
 \addcontentsline{toc}{section}{From estimation to exact recovery}
-\paragraph{Two classes of estimators.}
-For the next result let $O$ be the mask of independent observations, with $0<p<1$. The two classes start from $O\circ H$. Both allow finite memory and restriction to the observed and missing sets. Part B allows odd entrywise products and alternating matrix products, with prescribed caps on inputs. Part L allows odd Lipschitz entry functions, odd Lipschitz singular value maps and alternating products of bounded spectral transforms. The exact gate definitions in those parts apply throughout. For a sign decision the limiting distribution of its score on missing cells must give zero mass to zero. We keep observed signs and take the sign of the score elsewhere.
+The thresholds $p_*$ and $r_{\rm B}$ in the two recovery theorems come from optimizing average error over fixed estimators, which we now describe. For the next result let $O$ be the mask of independent observations, with $0<p<1$. For erasures we consider two classes of estimators. Both start from $O\circ H$, and both allow finite memory and restriction to the observed and missing sets. They differ in the operations they allow. Part B allows odd entrywise products and alternating matrix products, with prescribed caps on inputs. Part L allows odd Lipschitz entry functions, odd Lipschitz singular value maps and alternating products of bounded spectral transforms. The exact gate definitions in those parts apply throughout. A sign decision keeps the observed signs and takes the sign of the score elsewhere, and the limiting distribution of its score on missing cells must give zero mass to zero.
 
 \begin{theorem}[Optimal errors for fixed estimators]\label{thm:risk}
 For each fixed estimator the mean squared error per cell has a deterministic limit in probability, uniformly over $H$. So does the fraction of sign errors for regular decisions. In either class let $D(p)$ and $L(p)$ be the respective infima of these limits. The two classes give the same pair. There is a threshold
@@ -160,80 +149,71 @@ such that both infima are positive for $p\le p_*$ and both vanish for $p>p_*$. F
 Part D gives the exact formulas at all densities in $(0,1)$.
 \end{theorem}
 
-In particular, the sign bound counts errors on the entire grid. At $p=0.42480$ the conditional error rate among missing signs exceeds $0.136/0.5752$, or 23.6\%. The order of optimization matters. Theorem~\ref{thm:risk} takes the limit for each fixed estimator before optimizing. Theorem~\ref{thm:recovery} uses a growing list of candidates, correction and validation.
+Two remarks help in reading the theorem. First, the sign bound counts errors on the entire grid, so at $p=0.42480$ the conditional error rate among missing signs exceeds $0.136/0.5752$, or 23.6\%. Second, the order of optimization matters. Theorem~\ref{thm:risk} takes the limit for each fixed estimator before optimizing, whereas Theorem~\ref{thm:recovery} uses a growing list of candidates, correction and validation.
 
-\paragraph{Independent flips at a common rate.}
-For this model the fixed estimators start with the posterior scores of Part N. Denote the transition for arbitrarily small limiting error by $r_{\rm B}=(1-\sqrt{q_{\rm B}})/2$, where $q_{\rm B}$ is defined in Theorem~\ref{thm:channels}. Both error infima vanish for $r<r_{\rm B}$ and are positive for $r_{\rm B}\le r<1/2$. We prove
+Independent flips at a common rate show a transition of the same kind. For this model the fixed estimators start with the posterior scores of Part N. Denote the transition for arbitrarily small limiting error by $r_{\rm B}=(1-\sqrt{q_{\rm B}})/2$, where $q_{\rm B}$ is defined in Theorem~\ref{thm:channels}: both error infima vanish for $r<r_{\rm B}$ and are positive for $r_{\rm B}\le r<1/2$. We prove
 \[
  \frac{1-\sqrt{.511}}2 \le r_{\rm B}\le \frac{1-\sqrt{.510}}2 .
 \]
-The resulting transition lies between $14.257\%$ and $14.293\%$. At equal mean squared reliability, erasures give the smallest attainable limiting squared error and flips give the largest. Part N also bounds the transition for additive Gaussian noise.
+The resulting transition lies between $14.257\%$ and $14.293\%$. Part N compares observation channels more broadly. At equal mean squared reliability, erasures give the smallest attainable limiting squared error and flips give the largest. Part N also bounds the transition for additive Gaussian noise.
 
-\paragraph{Allowing the data to choose the coefficients.}
-Theorem~\ref{lower} treats erasures and uncapped polynomial scores built from the same two products. It permits data-dependent scalar coefficients throughout, and an additive row and column fit at the output. For $(\log n)^{-K}\le p\le p_*$ and degree $d=o(\log n/\log\log n)$, the squared error is at least $D(p)-o(1)$ with high probability, simultaneously for all these choices. As $p\to0$ the best error for $d\ge4$ is $1-p-p^3+O(p^4)$. A single cubic matrix product accounts for the leading improvement over filling the blanks with zero. For $d=o(\log n/(\log\log n)^2)$ a separate argument rules out exact recovery by direct rounding, even for arbitrarily small scores. The lower bounds leave open what subsequent error correction or convex optimization can achieve.
+The estimators so far are fixed. Theorem~\ref{lower} also gives lower bounds when the data choose the coefficients. It treats erasures and uncapped polynomial scores built from the same two products, and it permits data-dependent scalar coefficients throughout and an additive row and column fit at the output. For $(\log n)^{-K}\le p\le p_*$ and degree $d=o(\log n/\log\log n)$, the squared error is at least $D(p)-o(1)$ with high probability, simultaneously for all these choices. As $p\to0$ the best error for $d\ge4$ is $1-p-p^3+O(p^4)$, and a single cubic matrix product accounts for the leading improvement over filling the blanks with zero. For $d=o(\log n/(\log\log n)^2)$ a separate argument rules out exact recovery by direct rounding, even for arbitrarily small scores. These lower bounds leave open what subsequent error correction or convex optimization can achieve.
 
-\clearpage
 \section*{How the erasure decoder works}
 \addcontentsline{toc}{section}{How the erasure decoder works}
-At density $17/40$, generate a mask of density $p=0.424995$ for estimation. The difference of $0.000005$ pays for all later observations. Part R, Section~4 shows how to generate all the masks jointly from the available data.
+This section describes the erasure decoder. It starts from an unbiased array, alternates matrix steps that exploit orthogonality with entry steps that exploit the signs, and ends by correcting and checking its estimate. At density $17/40$ the decoder first generates a mask of density $p=0.424995$ for estimation. The difference of $0.000005$ pays for all later observations, and Part R, Section~4 shows how to generate all the masks jointly from the available data.
 
 \paragraph{Start with an unbiased array.}
 Fill missing cells with zero and rescale the observed signs to get $X_0=O\circ H/p$. In coordinates relative to the true signs, the entries of $X_0$ are independent with mean one and variance $(1-p)/p$. Only the proof uses those coordinates.
 
 \paragraph{Exploit orthogonality.}
-Take a linear combination of $X(X^\top X/n)^i$. For example, a cubic step uses the two arrays $X$ and $XX^\top X/n$. This changes the singular values while retaining the singular vectors. The coefficients enforce unit signal and zero projection on the incoming error. After this correction, the empirical law of the entries multiplied by the true signs is that of $1+\sqrt{s}\,G$ in the limit, where $G$ is standard normal and independent of the observation indicator. The calculation makes no assertion that successive Gaussian variables are independent.
+A matrix step takes a linear combination of $X(X^\top X/n)^i$; a cubic step, for example, uses the two arrays $X$ and $XX^\top X/n$. Such a step changes the singular values while retaining the singular vectors. Its coefficients enforce unit signal and zero projection on the incoming error. After this correction, the empirical law of the entries multiplied by the true signs is that of $1+\sqrt{s}\,G$ in the limit, where $G$ is standard normal and independent of the observation indicator. The calculation makes no assertion that successive Gaussian variables are independent.
 
 \paragraph{Exploit the signs.}
-Use an odd polynomial to estimate a missing sign from that Gaussian channel. The known signs are available on the other branch. Again remove the incoming error component and normalize. This gives the input to the next matrix step. Two ordinary least squares calculations determine the variance update
+An entry step uses an odd polynomial to estimate a missing sign from that Gaussian channel, while the known signs are available on the other branch. Again we remove the incoming error component and normalize, which gives the input to the next matrix step. Two ordinary least squares calculations determine the variance update
 \[
   v \ \xrightarrow{\ \text{matrix degree }2d+1\ }\ s_d(v)
   \ \xrightarrow{\ \text{entry degree }2k+1\ }\ w_k(s_d(v),p).
 \]
-If at every positive variance some pair of degrees lowers the variance, finitely many steps reach any fixed positive tolerance. The converse takes more work. Part B shows that a variance where every pair fails to improve also bounds what a program with memory can do. Extra input directions can be projected away in one calculation and averaged out in the other.
+If at every positive variance some pair of degrees lowers the variance, finitely many steps reach any fixed positive tolerance. The converse takes more work: Part B shows that a variance where every pair fails to improve also bounds what a program with memory can do. Extra input directions can be projected away in one calculation and averaged out in the other.
 
 \paragraph{Correct and check.}
 Round the estimate, then use independent observations to correct it. Three independent estimates $Y_1,Y_2,Y_3$ of $U=H/\sqrt n$ give the update
 \[
  Y_1+Y_3-Y_1Y_2^\top Y_3 .
 \]
-Expanding about $U$ cancels the linear errors of the two outside factors. The remaining middle error is spread across the grid. Part A bounds the probability that rounding fails, including the case of a few badly estimated rows and columns. Finally check exact orthogonality and the reserved validation entries.
+Expanding about $U$ cancels the linear errors of the two outside factors, and the remaining middle error is spread across the grid. Part A bounds the probability that rounding fails, including the case of a few badly estimated rows and columns. Finally, check exact orthogonality and the reserved validation entries.
 
 \paragraph{What the computations certify.}
-For the simpler $3/7$ theorem, 71 rational updates at internal density $0.428$ suffice to enter a regime where a cubic estimate works. For $17/40$, the 480 comparisons of Part F bound the optimal variance map. They certify existence of suitable finite degrees. These are asymptotic certificates. They give no useful estimate of a practical matrix order.
+For the simpler $3/7$ theorem, 71 rational updates at internal density $0.428$ suffice to enter a regime where a cubic estimate works. For $17/40$, the 480 comparisons of Part F bound the optimal variance map and certify existence of suitable finite degrees. These are asymptotic certificates; they give no useful estimate of a practical matrix order.
 
-\clearpage
 \section*{Relation to earlier work}
 \addcontentsline{toc}{section}{Relation to earlier work}
-\paragraph{Random erasures.}
-Kline~\cite[Theorem 1]{geometric} recovers a Hadamard matrix from $O(n^2/\log n)$ uniformly random erasures with one inversion and thresholding at $1/2$. The present proofs do not use that theorem. A note in Kolpakov's repository~\cite{kol} proves that rounding $(2n-1)X-XX^\top X$ corrects independent sign flips of probability at most $c/\log n$ with high probability, uniformly over the original Hadamard matrix. This also gives a decoder for independent erasures of probability $r\le 2c/\log n$. Fill each blank with an independent fair sign. The resulting signs differ from the target independently with probability $r/2$. Corollary~\ref{cor:flip} analyzes the same score at fixed flip rates. Theorem~\ref{thm:main} uses a sequence of spectral and entrywise estimates followed by convex optimization.
+This section places the results among earlier work, first on Hadamard recovery and then on convex decoding, denoising, lower bounds and universality.
 
-\paragraph{Arbitrary errors and uniqueness.}
-For fewer than $n$ arbitrary erasures, \cite[Proposition 5.2]{stuck} gives polynomial-time unique decoding. With at most $cn$ erasures, $c\ge1$, the same work bounds the list size and gives a deterministic listing algorithm in time $2^{20c^2}n^{O(1)}$~\cite[Theorem 5.5 and Proposition 5.6]{stuck}. For random samples, $O(n^2/\log n)$ \emph{observations} already determine a fixed target with high probability~\cite{unique}. That counting argument leaves the running time open. For sign errors, a note in Kolpakov's repository~\cite{kolrad} gives a deterministic polynomial-time decoder for fewer than $n/2$ flips in arbitrary positions and shows that this radius is sharp for labelled matrices.
+For random erasures, Kline~\cite[Theorem 1]{geometric} recovers a Hadamard matrix from $O(n^2/\log n)$ uniformly random erasures with one inversion and thresholding at $1/2$. The present proofs do not use that theorem. A note in Kolpakov's repository~\cite{kol} proves that rounding $(2n-1)X-XX^\top X$ corrects independent sign flips of probability at most $c/\log n$ with high probability, uniformly over the original Hadamard matrix. This also gives a decoder for independent erasures of probability $r\le 2c/\log n$: fill each blank with an independent fair sign, and the resulting signs differ from the target independently with probability $r/2$. Corollary~\ref{cor:flip} analyzes the same score at fixed flip rates. Theorem~\ref{thm:main} uses a sequence of spectral and entrywise estimates followed by convex optimization.
 
-\paragraph{Completion algorithms.}
-Arag\'on Artacho, Borwein and Tam~\cite[Proposition 4.4 and Remark 4.6]{dr} search for Hadamard matrices with orthogonality and sign projections and remark that completion with known entries fits the same framework. Peres et al.~\cite{peres} train equivariant networks for erased entries. Lv and Xiao~\cite[Section 5.4]{lvx} test a penalty method for completion. Their success criterion measures numerical orthogonality. Here recovery requires equality to the original labelled matrix.
+Other work treats errors in arbitrary positions and the uniqueness of the target. For fewer than $n$ arbitrary erasures, \cite[Proposition 5.2]{stuck} gives polynomial-time unique decoding. With at most $cn$ erasures, $c\ge1$, the same work bounds the list size and gives a deterministic listing algorithm in time $2^{20c^2}n^{O(1)}$~\cite[Theorem 5.5 and Proposition 5.6]{stuck}. For sign errors, a note in Kolpakov's repository~\cite{kolrad} gives a deterministic polynomial-time decoder for fewer than $n/2$ flips in arbitrary positions and shows that this radius is sharp for labelled matrices. For random samples, $O(n^2/\log n)$ \emph{observations} already determine a fixed target with high probability~\cite{unique}, but that counting argument leaves the running time open.
 
-\paragraph{Convex decoding.}
-Linear programming decodes a constant fraction of arbitrary errors in random real codes~\cite{ct}, and principal component pursuit removes a constant fraction of corrupted entries from low-rank matrices~\cite{rpca}; see also the deterministic recovery conditions of~\cite{cspw}. Semidefinite programs recover a rank-one sign matrix $xx^\top$ exactly from noisy observations of its entries in $\mathbb Z_2$ synchronization and community detection~\cite{bandeira,abh}. The target in Part V has full rank, and the constraint set uses only the entry bound and the operator norm that every Hadamard matrix satisfies.
+Other authors have studied algorithms that search for or complete Hadamard matrices. Arag\'on Artacho, Borwein and Tam~\cite[Proposition 4.4 and Remark 4.6]{dr} search for Hadamard matrices with orthogonality and sign projections and remark that completion with known entries fits the same framework. Peres et al.~\cite{peres} train equivariant networks for erased entries. Lv and Xiao~\cite[Section 5.4]{lvx} test a penalty method for completion. Their success criterion measures numerical orthogonality. Here recovery requires equality to the original labelled matrix.
 
-\paragraph{Denoising and lower bounds.}
-Removing the incoming noise direction has precedents in orthogonal approximate message passing~\cite{mp}. He et al.~\cite[Conjecture 1]{he} conjecture Gaussian state evolution for alternating entrywise and spectral denoising of rotationally invariant signals in independent additive noise. Kline~\cite{ged} proved this conjecture. Our normalization to unit signal changes their extrinsic variance $\Phi=(1/e-1/v)^{-1}$ to $\Phi/(1-\Phi)$ in the matrix step. The corresponding Gaussian spectral calculation is related to~\cite{troiani,sem}. Lower bounds for first-order methods in Gaussian models~\cite{cmw} and fixed-budget optimality in spiked models~\cite{dlm} are precedents for optimizing over algorithms with memory. Schramm and Wein~\cite{schw} and Montanari and Wein~\cite{monw} give lower bounds on the mean squared error of every polynomial of a given degree in planted signal-plus-noise models with random signals. Theorem~\ref{lower} differs in three ways: the target is fixed and deterministic, the scores are built only from the entrywise and matrix products used here, and their scalar coefficients and final row and column fit may depend on the data.
+Convex programs also decode in other settings. Linear programming decodes a constant fraction of arbitrary errors in random real codes~\cite{ct}, and principal component pursuit removes a constant fraction of corrupted entries from low-rank matrices~\cite{rpca}; see also the deterministic recovery conditions of~\cite{cspw}. Semidefinite programs recover a rank-one sign matrix $xx^\top$ exactly from noisy observations of its entries in $\mathbb Z_2$ synchronization and community detection~\cite{bandeira,abh}. In contrast, the target in Part V has full rank, and the constraint set uses only the entry bound and the operator norm that every Hadamard matrix satisfies.
 
-\paragraph{Repeated observations.}
-Related universality results include semi-random designs~\cite{dls}, tensor networks~\cite{wzf} and nonseparable functions including spectral maps~\cite{lwf}. Speicher and Wendel~\cite{sw} study entrywise functions under orthogonal invariance. Jones and Pesenti~\cite{jp} and Gorini et al.~\cite{gjkp} use diagrams with two free indices. Here two evolving matrices in a product may depend on the same cell mask. Parts T and C control both matrix and entrywise multiplication for each fixed Hadamard target, without averaging over its choice.
+Removing the incoming noise direction has precedents in orthogonal approximate message passing~\cite{mp}. He et al.~\cite[Conjecture 1]{he} conjecture Gaussian state evolution for alternating entrywise and spectral denoising of rotationally invariant signals in independent additive noise, and Kline~\cite{ged} proved this conjecture. Our normalization to unit signal changes their extrinsic variance $\Phi=(1/e-1/v)^{-1}$ to $\Phi/(1-\Phi)$ in the matrix step. The corresponding Gaussian spectral calculation is related to~\cite{troiani,sem}.
 
-\clearpage
+Lower bounds for first-order methods in Gaussian models~\cite{cmw} and fixed-budget optimality in spiked models~\cite{dlm} are precedents for optimizing over algorithms with memory. Schramm and Wein~\cite{schw} and Montanari and Wein~\cite{monw} give lower bounds on the mean squared error of every polynomial of a given degree in planted signal-plus-noise models with random signals. Theorem~\ref{lower} differs in three ways: the target is fixed and deterministic, the scores are built only from the entrywise and matrix products used here, and their scalar coefficients and final row and column fit may depend on the data.
+
+Our treatment of repeated observations relates to earlier universality results, which include semi-random designs~\cite{dls}, tensor networks~\cite{wzf} and nonseparable functions including spectral maps~\cite{lwf}. Speicher and Wendel~\cite{sw} study entrywise functions under orthogonal invariance. Jones and Pesenti~\cite{jp} and Gorini et al.~\cite{gjkp} use diagrams with two free indices. Here two evolving matrices in a product may depend on the same cell mask, and Parts T and C control both matrix and entrywise multiplication for each fixed Hadamard target, without averaging over its choice.
+
 \section*{Guide to the proof}
 \addcontentsline{toc}{section}{Guide to the proof}
+The proofs are divided into Parts, listed with their page numbers in the table at the end of this section.
 
-\paragraph{The common calculation.}
-Parts T and C give the tensor estimates and the multiplication rules. For erasures, Part R illustrates the descent, correction and validation at observation density $3/7$. Part A supplies the correction estimate. Parts B and F give the sharper density $17/40$. Parts D and L determine the limiting risks and Part N extends the comparison to noisy observations.
+The common calculation is in Parts T and C, which give the tensor estimates and the multiplication rules. For erasures, Part R illustrates the descent, correction and validation at observation density $3/7$, Part A supplies the correction estimate, and Parts B and F give the sharper density $17/40$. Parts D and L determine the limiting risks, and Part N extends the comparison to noisy observations.
 
-\paragraph{Exact recovery from flips.}
-Part S proves the square expansion independently of the threshold calculation. Part V identifies its constants using Part C, constructs a polynomial path from Part N and proves the objective margin. Its last section implements the decoder with two validation steps and conditions on the count of flips. For a route through the numerical calculation at $10\%$, start with the four pairs in Section~\ref{ten} of Part V.
+For exact recovery from flips, Part S proves the square expansion independently of the threshold calculation. Part V identifies its constants using Part C, constructs a polynomial path from Part N and proves the objective margin. Its last section implements the decoder with two validation steps and conditions on the count of flips. For a route through the numerical calculation at $10\%$, start with the four pairs in Section~\ref{ten} of Part V.
 
-\paragraph{Lower bounds beyond fixed programs.}
-Part G uses the quantitative estimates of Part S and the formal projections of Parts B, D and F. It first treats squared loss and then direct sign decisions. It is independent of the convex optimization argument.
+The lower bounds beyond fixed programs are in Part G, which uses the quantitative estimates of Part S and the formal projections of Parts B, D and F. It first treats squared loss and then direct sign decisions, and it is independent of the convex optimization argument.
 
 \medskip
 \noindent Sections are numbered within each part. Equation numbers in Parts T through N are also local.
@@ -976,7 +956,6 @@ Thus $v$ is a barrier exactly when $m_\nu(s(v))\ge e(v)$. If $s(v)=0$ there is n
 
 For the binary symmetric channel (2) decreases with $q$, so the set of $q$ admitting a barrier is an initial interval. The endpoint belongs to it if it lies in $(0,1)$. Indeed near any such endpoint $v$ is bounded above by $(1-q)/q$ and bounded away from zero by the cubic estimates ignoring the report. The inequalities for each finite $d,k$ are closed jointly in $(v,q)$ there. For the scalar Gram use the odd powers of $R$ and $Z$ times the even powers of $R$, since $Z^2=q$. Both report signs have positive probability. Taking a convergent subsequence of barriers proves the assertion.
 
-\clearpage
 \subsection{Certifying the binary symmetric threshold}
 
 For $\nu=\mathrm B(q)$ the integral in Part F (2) for $M(a)$ gives $m_\nu(1/a)$ upon replacing $\operatorname{sech}(y)$, $y=\sqrt a\,x$, by
@@ -1007,7 +986,6 @@ At $q=0.510$, $v=27/40$, the first calculation gives
 \]
 Use the unrounded lower spectral bound to upper bound $a$ as in Part F. This proves a barrier. In particular at $q=1/2$ the same $v$ remains a barrier for flips, so $D_{\mathrm B(1/2)}\ge0.30606008$ and $L_{\mathrm B(1/2)}>0.0765$. At $q=0.511$ start at $956948/10^6$, rounding $v_0$ upwards. Use the unrounded upper spectral bound at each step to lower bound $a$. Substituting that lower bound into the entire scalar transfer gives an upper bound by monotonicity in $s$. Bound the integral upwards there and round the next variance upwards. The 311 strict decreases recorded in \texttt{channels.log} reach $205890/10^6<0.21$. Starting again at $0.21$, ignore $Z$ at the scalar step and use $d=k=3$ in the matrix and scalar projections of Part R, setting the observed fraction to zero in the scalar residual. Rounding up in millionths gives $153091,56542,2268,1$. The cubic tail of Part R applies. A barrier would be at most $v_0$ and would bound every one of these upper iterates from below, which is impossible. This proves Theorem~\ref{thm:channels}.
 
-\clearpage
 \subsection{Additive Gaussian noise}
 
 Suppose the raw observation is $H_{ij}+\gamma^{-1/2}G_{ij}$ with independent standard normal noise. The signal-to-noise ratio is $\gamma$ since each signal entry has squared magnitude one. The channel score is the hyperbolic tangent of $\gamma$ times the raw observation, by the Gaussian likelihood ratio for an auxiliary uniform sign. Its absolute value is independent of this sign and the conditional error probability given the absolute value $\lambda$ is $(1-\lambda)/2$. Hence this is the model of Section~1. Denote its reliability law by $\nu_\gamma$.
@@ -1037,7 +1015,6 @@ Only the residual uses the additional precision. More explicitly the lower check
 For a raw-input network, clip the raw entries to $[-K,K]$. This clipped array is an odd Lipschitz function of the score, using the inverse on the truncated range and a constant continuation at either end. The limiting squared input perturbation is $\mathbb E[(|1+\gamma^{-1/2}G|-K)_+^2]$ by the law of large numbers, uniformly in $H$. It tends to zero as $K\to\infty$. Every fixed network has a dimension-independent Lipschitz bound by Part L. Thus the approximations give the same limiting laws and risks in the limit $K\to\infty$, by the Cauchy and sign-margin arguments in Section~3. For the atom correction the auxiliary score is available by first computing the posterior mean from the raw input. Conversely the posterior mean itself is an odd Lipschitz function of the raw input.
 \end{proof}
 
-\clearpage
 \section*{One cubic step under sign flips}
 \addcontentsline{toc}{section}{One cubic step under sign flips}
 \label{sec:flips}
@@ -1077,7 +1054,6 @@ The derivative has the sign of $r\exp(2mu/V)-(1-r)$. Hence $R$ strictly decrease
 \input{flips}
 \input{adaptive}
 
-\clearpage
 \section*{Scope and open problems}
 \addcontentsline{toc}{section}{Scope and open problems}
 \paragraph{Can the observation density vanish?}

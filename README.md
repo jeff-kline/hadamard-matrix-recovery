@@ -64,7 +64,7 @@ For arbitrary erasures, [Proposition 5.2](https://hexagonmath.org/pdf/2612.04791
 
 ## Reading and checking the paper
 
-Start with the two recovery theorems on page 3 and the proof guide on page 8 of the [PDF](paper/main.pdf). The [main source](paper/main.tex) includes [the square expansion](paper/squares.tex), [the flip decoder](paper/flips.tex) and [the adaptive lower bounds](paper/adaptive.tex). The proof uses no separate draft.
+Start with the two recovery theorems on page 3 and the proof guide on page 7 of the [PDF](paper/main.pdf). The [main source](paper/main.tex) includes [the square expansion](paper/squares.tex), [the flip decoder](paper/flips.tex) and [the adaptive lower bounds](paper/adaptive.tex). The proof uses no separate draft.
 
 Run `make verify` before rebuilding, `make paper` to build the PDF, `make check` for the finite calculations and `make lean` for the Lean formalization. See the [verification guide](verification/README.md) for the isolated environment.
 
