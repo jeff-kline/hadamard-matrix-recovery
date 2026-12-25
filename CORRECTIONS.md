@@ -2,7 +2,7 @@
 
 ## Versions
 
-**Version 1.0.0** (release candidate, not yet tagged), 24 December 2026. There is no earlier published version to correct.
+**Version 1.0.0** (release candidate, not yet tagged), 25 December 2026. There is no earlier published version to correct.
 
 ## Current revision
 
@@ -12,7 +12,8 @@
 - Part G adds Theorem 7 for growing-degree erasure scores with data-dependent coefficients. Its sign bound concerns direct rounding.
 - Part S adds Corollary 3: Proposition 1 holds with constant one, by the tensor power trick. Part G cites it for the squared estimate with constant one, which it previously read off the proof of Proposition 1. Part F states its spectral formula for every $v>0$, as Part G uses it; the derivation is unchanged. Two citations were narrowed to what the sources show (principal component pursuit; Hadamard completion by projections). After a prior-art rescan the paper credits Kolpakov's deterministic decoder for fewer than $n/2$ arbitrary sign errors and cites Schramm and Wein, Montanari and Wein, and Mingo and Speicher for related bounds.
 - The abstract's sentence on Theorem 6 now names its independence hypothesis and limits the scores to those built from the algorithms' spectral and entrywise steps, which lie in the class of Theorem 6; its sentence on Theorem 7 states the density range and both conclusions. Part S notes that restriction to the observed or missing cells is an odd product. Part V and Part G received wording errata; no theorem changed.
-- The verification directory now covers the current paths. The Lean formalization moved to the `lean` branch and is not part of version 1.0.0.
+- The verification directory now covers the current paths.
+- The Lean formalization in `lean/` is part of version 1.0.0. The abstract, the README section *Formal verification* and the paper's section of the same name say what it covers.
 
 ## Earlier private revisions
 

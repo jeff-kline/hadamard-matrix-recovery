@@ -37,4 +37,4 @@ From the root, run `make verify` before rebuilding. The command compares files w
 
 ## Lean
 
-A Lean formalization of Proposition 1 (Part S) is in progress on the `lean` branch of the repository. It is not part of version 1.0.0.
+The Lean formalization is in [`lean/`](../lean/). From the root, `make lean` builds it with the pinned toolchain and compares its axiom report with [evidence/lean-axioms.txt](../evidence/lean-axioms.txt). The README section [*Formal verification*](../README.md#formal-verification) lists what is formalized, and [VERIFICATION.md](../VERIFICATION.md) names the CI run behind the pinned report.

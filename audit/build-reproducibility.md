@@ -1,6 +1,6 @@
 # Build reproducibility record
 
-Date: 24 December 2026.
+Date: 25 December 2026.
 
 TeX: pdfTeX 3.141592653-2.6-1.40.22 (TeX Live 2021/MacPorts 2021.58693_2).
 
@@ -9,7 +9,7 @@ Command: `refresh_records.py --build "make -s paper" --pdf paper/main.pdf --reco
 Output:
 
 ```text
-PASS: two builds identical; paper/main.pdf sha256 5d6b5e27038bc1fa424cb7dfeed26221b17777cd863d9a9a0c9fdb16371e0666
+PASS: two builds identical; paper/main.pdf sha256 cb8000fb3267a663473c02a6fc90bbe0176afe64a578ef71237d0250ed9a5d82
 ```
 
 This is the reading copy whose hash `VERIFICATION.md` pins. A different TeX distribution may produce different bytes.
