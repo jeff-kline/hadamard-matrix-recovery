@@ -18,7 +18,7 @@ Both algorithms alternate spectral estimates, which use orthogonality, with entr
 Both algorithms achieve exact recovery at every fixed corruption rate below the corresponding threshold for vanishing average error in two classes of fixed estimators. For erasures at or above the threshold rate, we also prove lower bounds for scores built from the same entrywise and matrix products, of slowly growing degree, even when their scalar coefficients and a final row and column fit are chosen after seeing the data. The optimal rates for polynomial-time recovery remain open.
 ```
 
-The README introduction is this abstract word for word, with `$57.5\%$` and `$14.257\%$` written as 57.5% and 14.257%.
+The README introduction was then this abstract word for word, with `$57.5\%$` and `$14.257\%$` written as 57.5% and 14.257%.
 
 ## 24 December 2026: sentences B and C revised (second approval; B superseded by the third approval below)
 
@@ -42,7 +42,7 @@ Both algorithms alternate spectral estimates, which use orthogonality, with entr
 Both algorithms achieve exact recovery at every fixed corruption rate below the corresponding threshold for vanishing average error in two classes of fixed estimators. For erasures at or above the threshold rate, with at least a $(\log n)^{-K}$ fraction of entries observed for some fixed $K$, we also prove lower bounds on the squared error and on the sign errors of direct rounding for scores built from the same entrywise and matrix products, of slowly growing degree, even when their scalar coefficients and a final row and column fit are chosen after seeing the data. The optimal rates for polynomial-time recovery remain open.
 ```
 
-The README introduction is this abstract word for word, with `$57.5\%$` and `$14.257\%$` written as 57.5% and 14.257%.
+The README introduction was then this abstract word for word, with `$57.5\%$` and `$14.257\%$` written as 57.5% and 14.257%.
 
 ## 24 December 2026: sentence B revised again (third approval)
 
@@ -54,7 +54,7 @@ The author's answer, verbatim:
 
 Sentence B, approved: "Under independent corruption, an expansion into diagrams of squares shows that any fixed mean-one polynomial score built from the algorithms' spectral and entrywise steps has bias $O(n^{1/4})$ in Frobenius norm."
 
-The abstract now in `paper/main.tex`:
+The abstract after the third approval:
 
 ```tex
 A Hadamard matrix is a square matrix of signs with orthogonal rows. We give randomized polynomial-time algorithms for exact recovery of any fixed Hadamard matrix from $57.5\%$ random erasures or $14.257\%$ random sign flips. Earlier polynomial-time guarantees cover a vanishing fraction of erased or flipped entries. The flip decoder needs neither the locations of the errors nor the flip rate. Both guarantees hold when entries are corrupted independently at a common rate or a prescribed number of entries are chosen uniformly. As the order $n$ grows, the probability of success tends to one uniformly over the original matrix.
@@ -64,13 +64,13 @@ Both algorithms alternate spectral estimates, which use orthogonality, with entr
 Both algorithms achieve exact recovery at every fixed corruption rate below the corresponding threshold for vanishing average error in two classes of fixed estimators. For erasures at or above the threshold rate, with at least a $(\log n)^{-K}$ fraction of entries observed for some fixed $K$, we also prove lower bounds on the squared error and on the sign errors of direct rounding for scores built from the same entrywise and matrix products, of slowly growing degree, even when their scalar coefficients and a final row and column fit are chosen after seeing the data. The optimal rates for polynomial-time recovery remain open.
 ```
 
-The README introduction is this abstract word for word, with `$57.5\%$` and `$14.257\%$` written as 57.5% and 14.257%.
+The README introduction was then this abstract word for word, with `$57.5\%$` and `$14.257\%$` written as 57.5% and 14.257%.
 
 ## 25 December 2026: the text describing the Lean formalization
 
-The author decided the same day to include the Lean formalization in version 1.0.0: "let's fold lean work in current state into initial release. make sure version is matched, and in paper header and in readme". An earlier draft of this text, written for a planned version 1.1.0 that would have added the formalization, was approved that morning with the answer "yes"; it predates the formalization of Theorem 6 and is superseded by the entry below.
+The author decided the same day to include the Lean formalization in version 1.0.0: "let's fold lean work in current state into initial release. make sure version is matched, and in paper header and in readme". An earlier draft of this text, written for a planned version 1.1.0 that would have added the formalization, was approved earlier with the answer "yes"; it predates the formalization of Theorem 6 and is superseded by the entry below.
 
-The coordinator showed the author, verbatim, the passages that changed from that earlier draft: the abstract sentence; the *What is new* paragraph "Formal verification"; the theorem count in its opening paragraph, the changed rows of the coverage table, the changed summary sentence and the changed or new bullets of the README section *Formal verification* (non-vacuity, Theorem 6, Theorem 7 and Lemma 6, Theorem 2, Lemmas 2, 4 and 5, not formalized, statement fidelity); and the new sentence and changed table rows of the paper's section *Formal verification*. The unchanged passages were offered by file reference. The text had passed cold checks of every sentence against the Lean source; the last check found it clean ([report](lean-prose-check.md)). The question asked was:
+The coordinator showed the author, verbatim, the passages that changed from that earlier draft: the abstract sentence; the *What is new* paragraph "Formal verification"; the theorem count in its opening paragraph, the changed rows of the coverage table, the changed summary sentence and the changed or new bullets of the README section *Formal verification* (non-vacuity, Theorem 6, Theorem 7 and Lemma 6, Theorem 2, Lemmas 2, 4 and 5, not formalized, statement fidelity); and the theorem count, the new sentence and the changed table rows of the paper's section *Formal verification*. The unchanged passages were offered by file reference. The text had passed cold checks of every sentence against the Lean source; the last full check asked for two fixes, and a check of the changed sentences found them accurate ([report](lean-prose-check.md)). The question asked was:
 
 > Do you approve the draft 9 Lean wording (abstract sentence, *What is new* paragraph, README *Formal verification* section and paper *Formal verification* section) for version 1.0.0 of hadamard-matrix-recovery?
 
@@ -78,7 +78,7 @@ The author's answer, verbatim:
 
 > approved
 
-The approved text is draft 9 of the release's Lean prose (sha256 6ee28c4c54eddd6d1dcfbb89bba3e5c5f1d7cbcc6861f0ac3365ff9d916d26ec), as integrated into `README.md` and `paper/main.tex`. Its records section, the `VERIFICATION.md` paragraph and `lean/README.md`, was not part of the question.
+The approved text is draft 9 of the release's Lean prose (sha256 6ee28c4c54eddd6d1dcfbb89bba3e5c5f1d7cbcc6861f0ac3365ff9d916d26ec), as integrated into `README.md` and `paper/main.tex`. Its two records, the `VERIFICATION.md` paragraph and `lean/README.md`, were not part of the question.
 
 The abstract sentence, approved, added at the end of the abstract's second paragraph: "Parts of the proofs are formalized in Lean 4: this bias bound, including its expansion into diagrams, and several algebraic and numerical steps of other proofs."
 
