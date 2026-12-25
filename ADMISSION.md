@@ -8,7 +8,7 @@ Current verdict: NOT YET ADMITTED
 | --- | --- | --- |
 | P1 · Prior work and attribution | PARTIAL (searches not performed are listed below) | See below. |
 | A1 · Claims and verification | PENDING (final rerun at freeze) | See below. |
-| R1 · Reproduction and archive | PENDING (check run, tag, archive, DOI) | `make paper` builds the PDF reproducibly with the same TeX installation ([record](audit/build-reproducibility.md)); `make check` replays the finite calculations; `MANIFEST.sha256` lists the tracked files. [Verification](VERIFICATION.md) |
+| R1 · Reproduction and archive | PENDING (tag, archive, DOI) | `make paper` builds the PDF reproducibly with the same TeX installation ([record](audit/build-reproducibility.md)); `make check` replays the finite calculations, and a GitHub Actions run replayed them on the candidate ([record](VERIFICATION.md)); `MANIFEST.sha256` lists the tracked files. [Verification](VERIFICATION.md) |
 
 **P1.** A logged rescan on 24 December 2026 ([log](audit/P1-SEARCH-LOG.md), [report](audit/reports/priority.md)) covered the five principal claims: erasure recovery at a constant fraction, the flip decoder at an unknown constant rate, optimality within the two fixed classes, the adaptive bounds of Part G and the square expansion of Part S. It searched:
 - GitHub repositories and code, and the issue trackers of two collections of solved problems;
@@ -55,6 +55,6 @@ The Zenodo record API was queried, although robots.txt disallows `/api` for craw
 
 **Scope.** Theorems 1–7, Proposition 1 and Corollaries 1–3, with the supporting parts T, C, R, B, F, D, L, A, N, S, V and G. The optimal polynomial-time rates are open (Scope and open problems).
 
-**Repository.** The repository is jeff-kline/hadamard-matrix-recovery on GitHub and is private. Before publication it was recreated with a fresh history that begins with this release candidate; the earlier private development history was not carried over. A Lean formalization of Proposition 1 is being developed on its `lean` branch and is not part of version 1.0.0. The archive route is Zenodo's GitHub integration. The author controls visibility, push, tag, release, DOI and the site entry.
+**Repository.** The repository is jeff-kline/hadamard-matrix-recovery on GitHub and has been public since 24 December 2026. Before it was made public it was recreated with a fresh history that begins with this release candidate; the earlier private development history was not carried over. A Lean formalization of Proposition 1 is being developed on its `lean` branch and is not part of version 1.0.0. The archive route is Zenodo's GitHub integration. The author controls visibility, push, tag, release, DOI and the site entry.
 
 This record follows the [research program standard](https://jeff-kline.github.io/posts/research-program/index.html). Admission is a release decision. It is not peer review and not a certificate of correctness.
