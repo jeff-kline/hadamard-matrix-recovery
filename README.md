@@ -2,7 +2,7 @@
 
 Jeffery Kline
 
-**Status.** Release candidate for version 1.0.0, 25 December 2026, not yet admitted. It has no tag, archive or DOI. Process-separated AI reviews checked the proofs; no independent human expert has examined them. Admission is a release decision, not peer review. [Read the paper (PDF)](paper/main.pdf) · [Release record](ADMISSION.md) · [Verification](VERIFICATION.md)
+**Status: version 1.0.0 admitted 2026-12-25.** Tag [`v1.0.0`](https://github.com/jeff-kline/hadamard-matrix-recovery/releases/tag/v1.0.0), version DOI [10.5281/zenodo.25633195](https://doi.org/10.5281/zenodo.25633195), all versions [10.5281/zenodo.25633194](https://doi.org/10.5281/zenodo.25633194). The archive has been verified. Process-separated AI reviews checked the proofs; no independent human expert has examined them. Admission is a release decision, not peer review. [Read the paper (PDF)](paper/main.pdf) · [Release record](ADMISSION.md) · [Verification](VERIFICATION.md)
 
 A Hadamard matrix is a square matrix of signs with orthogonal rows. We give randomized polynomial-time algorithms for exact recovery of any fixed Hadamard matrix from 57.5% random erasures or 14.257% random sign flips. Earlier polynomial-time guarantees cover a vanishing fraction of erased or flipped entries. The flip decoder needs neither the locations of the errors nor the flip rate. Both guarantees hold when entries are corrupted independently at a common rate or a prescribed number of entries are chosen uniformly. As the order $n$ grows, the probability of success tends to one uniformly over the original matrix.
 
@@ -96,11 +96,11 @@ Lean checks Proposition 1 and Corollary 3 for every diagram with the connectivit
 
 ## Review and corrections
 
-Jeffery Kline directed the work and used AI in deriving, checking and writing it. Before this release candidate, separate AI auditors read the parts of the integrated paper listed in the review record, and its assembly; the [review record](audit/REVIEW.md) lists the reports and what each covered. No independent human expert has examined the proofs. See the [correction record](CORRECTIONS.md).
+Jeffery Kline directed the work and used AI in deriving, checking and writing it. Before this release, separate AI auditors read the parts of the integrated paper listed in the review record, and its assembly; the [review record](audit/REVIEW.md) lists the reports and what each covered. No independent human expert has examined the proofs. See the [correction record](CORRECTIONS.md).
 
 ## Citation
 
-Jeffery Kline. *Polynomial-time recovery of Hadamard matrices from random erasures and sign flips*. Release candidate for version 1.0.0, 25 December 2026. [Citation metadata](CITATION.cff).
+Jeffery Kline. *Polynomial-time recovery of Hadamard matrices from random erasures and sign flips*, version 1.0.0, [doi:10.5281/zenodo.25633195](https://doi.org/10.5281/zenodo.25633195). All versions: [doi:10.5281/zenodo.25633194](https://doi.org/10.5281/zenodo.25633194). See the [citation metadata](CITATION.cff) and [correction policy](CORRECTIONS.md).
 
 ## License
 

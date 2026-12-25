@@ -2,7 +2,7 @@
 
 ## Versions
 
-**Version 1.0.0** (release candidate, not yet tagged), 25 December 2026. There is no earlier published version to correct.
+- 1.0.0: admitted 25 December 2026; tag `v1.0.0` (commit 5476a7a), version DOI [10.5281/zenodo.25633195](https://doi.org/10.5281/zenodo.25633195). The tagged reading copy reads "Release candidate" on its title page and in its running head; the living copy shows the version and the DOI. There is no earlier published version to correct.
 
 ## Current revision
 
