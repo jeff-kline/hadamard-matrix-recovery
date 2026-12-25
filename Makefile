@@ -1,5 +1,5 @@
 SHELL = /bin/sh
-.PHONY: paper check verify
+.PHONY: paper check verify lean
 
 paper:
 	@set -eu; cd paper; out=$$(mktemp -d); \
@@ -15,3 +15,9 @@ check:
 
 verify:
 	@shasum -a 256 -c MANIFEST.sha256
+
+lean:
+	@mkdir -p build
+	cd lean && lake exe cache get && bash scripts/build.sh HadamardRecovery
+	cd lean && lake env lean HadamardRecoveryAudit.lean | grep . > ../build/lean-axioms.txt
+	cmp build/lean-axioms.txt evidence/lean-axioms.txt && echo "MATCH: Lean axiom report equals evidence/lean-axioms.txt"

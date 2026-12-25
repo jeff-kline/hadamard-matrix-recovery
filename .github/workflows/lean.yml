@@ -1,0 +1,72 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Lean build for the formalization in lean/.
+# Runs on pushes to lean or lean-* that touch lean/ (and on manual dispatch); a newer push on the
+# same branch cancels a superseded run; no GitHub cache of .lake; 30-minute timeout (owner ceiling).
+name: lean
+on:
+  push:
+    branches: [lean, 'lean-*']
+    paths:
+      - 'lean/**'
+      - '.github/workflows/lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: lean-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
+        with:
+          lake-package-directory: lean
+          build: false
+          use-github-cache: false
+      - name: Check that the axiom audit lists every theorem
+        working-directory: lean
+        run: bash check.sh --inventory-only
+      - name: Build HadamardRecovery (fails on any warning except sorry while ALLOW_SORRY exists)
+        working-directory: lean
+        timeout-minutes: 22
+        run: bash scripts/build.sh HadamardRecovery
+      - name: Print axioms
+        working-directory: lean
+        run: lake env lean HadamardRecoveryAudit.lean 2>&1 | tee axioms.txt
+      - name: Check for placeholders and extra axioms
+        working-directory: lean
+        run: |
+          # Strict unless the development file lean/ALLOW_SORRY exists.
+          strict=1; if [ -f ALLOW_SORRY ]; then strict=0; fi
+          if grep -rn --include='*.lean' -E '\bsorry\b|\badmit\b|native_decide|^axiom ' HadamardRecovery.lean HadamardRecovery; then
+            echo "placeholders found"; if [ $strict = 1 ]; then exit 1; fi
+          fi
+          # Join wrapped axiom lists onto one line, then require only the three standard axioms.
+          tr '\n' ' ' < axioms.txt | sed 's/\x27/\n\x27/g' > axioms-joined.txt
+          if grep -E 'depends on axioms' axioms-joined.txt | sed 's/.*depends on axioms: \[//; s/\].*//' | tr ',' '\n' | sed 's/^ *//; s/ *$//' | grep -v -E '^(propext|Classical\.choice|Quot\.sound)$' | grep -q .; then
+            echo "non-standard axiom in the report"; grep -o 'depends on axioms: \[[^]]*\]' axioms-joined.txt | sort | uniq -c; if [ $strict = 1 ]; then exit 1; fi
+          fi
+          # Match Lean error lines only: a declaration name may contain "error" (2026-12-23: `error_lt`).
+          if grep -qE 'error:|unknown (constant|identifier)' axioms.txt; then echo "axiom report has errors"; exit 1; fi
+          echo "axiom report lines: $(grep -c -E "depends on axioms|does not depend" axioms.txt)"
+          if [ $strict = 1 ]; then echo "No placeholders found; every audited declaration uses only the standard axioms."; else echo "ALLOW_SORRY present: development run, not a release check."; fi
+      # The release pins this file as evidence/lean-axioms.txt (`gh run download RUN -n lean-axioms`);
+      # `make lean` writes the same lines (blank lines dropped) and compares them.
+      - name: Keep the axiom report
+        if: always()
+        working-directory: lean
+        run: if [ -f axioms.txt ]; then grep . axioms.txt > lean-axioms.txt || true; fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: lean-axioms
+          path: lean/lean-axioms.txt
+          if-no-files-found: warn
