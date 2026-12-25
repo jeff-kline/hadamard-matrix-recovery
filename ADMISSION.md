@@ -2,7 +2,7 @@
 
 Current verdict: NOT YET ADMITTED
 
-25 December 2026. This is the release candidate for version 1.0.0 of *Polynomial-time recovery of Hadamard matrices from random erasures and sign flips*. On 24 December 2026 the author approved the abstract, which is also the README introduction, with three edits the author chose; after the first claims check the author approved revised wording for two of its sentences, and after the second a further revision of one of them, the same day ([approved text](audit/approved-prose-2026-12-24.md)). On 25 December 2026 the author decided to include the Lean formalization in this version: "let's fold lean work in current state into initial release".
+25 December 2026. This is the release candidate for version 1.0.0 of *Polynomial-time recovery of Hadamard matrices from random erasures and sign flips*. On 24 December 2026 the author approved the abstract, which is also the README introduction, with three edits the author chose; after the first claims check the author approved revised wording for two of its sentences, and after the second a further revision of one of them, the same day ([approved text](audit/approved-prose-2026-12-24.md)). On 25 December 2026 the author decided to include the Lean formalization in this version: "let's fold lean work in current state into initial release". The same day the author approved the text that describes it: the abstract sentence, the *What is new* paragraph, the README section *Formal verification* and the paper section of the same name ([approved text](audit/approved-prose-2026-12-24.md)).
 
 | Gate | Result | Evidence |
 | --- | --- | --- |

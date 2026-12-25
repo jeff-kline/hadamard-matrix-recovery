@@ -65,3 +65,23 @@ Both algorithms achieve exact recovery at every fixed corruption rate below the 
 ```
 
 The README introduction is this abstract word for word, with `$57.5\%$` and `$14.257\%$` written as 57.5% and 14.257%.
+
+## 25 December 2026: the text describing the Lean formalization
+
+The author decided the same day to include the Lean formalization in version 1.0.0: "let's fold lean work in current state into initial release. make sure version is matched, and in paper header and in readme". An earlier draft of this text, written for a planned version 1.1.0 that would have added the formalization, was approved that morning with the answer "yes"; it predates the formalization of Theorem 6 and is superseded by the entry below.
+
+The coordinator showed the author, verbatim, the passages that changed from that earlier draft: the abstract sentence; the *What is new* paragraph "Formal verification"; the theorem count in its opening paragraph, the changed rows of the coverage table, the changed summary sentence and the changed or new bullets of the README section *Formal verification* (non-vacuity, Theorem 6, Theorem 7 and Lemma 6, Theorem 2, Lemmas 2, 4 and 5, not formalized, statement fidelity); and the new sentence and changed table rows of the paper's section *Formal verification*. The unchanged passages were offered by file reference. The text had passed cold checks of every sentence against the Lean source; the last check found it clean ([report](lean-prose-check.md)). The question asked was:
+
+> Do you approve the draft 9 Lean wording (abstract sentence, *What is new* paragraph, README *Formal verification* section and paper *Formal verification* section) for version 1.0.0 of hadamard-matrix-recovery?
+
+The author's answer, verbatim:
+
+> approved
+
+The approved text is draft 9 of the release's Lean prose (sha256 6ee28c4c54eddd6d1dcfbb89bba3e5c5f1d7cbcc6861f0ac3365ff9d916d26ec), as integrated into `README.md` and `paper/main.tex`. Its records section, the `VERIFICATION.md` paragraph and `lean/README.md`, was not part of the question.
+
+The abstract sentence, approved, added at the end of the abstract's second paragraph: "Parts of the proofs are formalized in Lean 4: this bias bound, including its expansion into diagrams, and several algebraic and numerical steps of other proofs."
+
+The *What is new* paragraph, approved: "**Formal verification.** Lean 4 checks Theorem 6, the bias bound for polynomial scores; Proposition 1, the bound for a single diagram of squares on which Theorem 6 rests; and Corollary 3, which takes that bound's constant to be one. It also checks several algebraic and numerical steps of other proofs. The table under *Formal verification* lists what is formalized for each result."
+
+The README introduction is still the abstract word for word, with the percentages written without TeX.
