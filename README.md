@@ -102,6 +102,8 @@ Jeffery Kline directed the work and used AI in deriving, checking and writing it
 
 Jeffery Kline. *Polynomial-time recovery of Hadamard matrices from random erasures and sign flips*, version 1.0.0, [doi:10.5281/zenodo.25633195](https://doi.org/10.5281/zenodo.25633195). All versions: [doi:10.5281/zenodo.25633194](https://doi.org/10.5281/zenodo.25633194). See the [citation metadata](CITATION.cff) and [correction policy](CORRECTIONS.md).
 
+The paper is also deposited on Hexagon as [hexagon:2612.07930](https://hexagonmath.org/abs/2612.07930) under CC BY 4.0. Hexagon does not assign DOIs, so please cite the version DOI.
+
 ## License
 
-[GNU General Public License, version 3 only](LICENSE).
+[GNU General Public License, version 3 only](LICENSE). The paper itself (the `.tex` files and `main.pdf` in `paper/`) is also available under CC BY 4.0.

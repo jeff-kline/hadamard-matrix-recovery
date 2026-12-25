@@ -9,7 +9,7 @@ Command: `refresh_records.py --build "make -s paper" --pdf paper/main.pdf --reco
 Output:
 
 ```text
-PASS: two builds identical; paper/main.pdf sha256 64b2bac1e06d4a56550dfde52e7a3ab99fa6255a5b725228bf210e6e08269882
+PASS: two builds identical; paper/main.pdf sha256 1b609d1c184e6b5bfccc45da33e52246f6d64283ad8b81cc85496ac63b2b9a8c
 ```
 
 This is the reading copy whose hash `VERIFICATION.md` pins. A different TeX distribution may produce different bytes.
